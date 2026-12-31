@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым Годом, Букачка! 🎄</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at 50% 25%, #1b2a4a 0%, #060b18 100%);
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .snowflake {
+        position: absolute;
+        top: -30px;
+        color: #fff;
+        pointer-events: none;
+        animation: fall linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        0%   { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+        10%  { opacity: 0.9; }
+        100% { transform: translateY(105vh) rotate(360deg); opacity: 0.9; }
+    }
+
+    .tree {
+        position: relative;
+        width: 0;
+        height: 0;
+        margin-bottom: 10px;
+        animation: sway 3s ease-in-out infinite;
+        transform-origin: bottom center;
+    }
+    .tree div {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 60px solid transparent;
+        border-right: 60px solid transparent;
+        border-bottom: 90px solid #1e8e3e;
+        filter: drop-shadow(0 0 8px #1e8e3e);
+    }
+    .tree .t1 { top: 0;   border-left-width: 45px; border-right-width: 45px; border-bottom-width: 70px; }
+    .tree .t2 { top: 55px; border-left-width: 60px; border-right-width: 60px; border-bottom-width: 85px; }
+    .tree .t3 { top: 120px; border-left-width: 75px; border-right-width: 75px; border-bottom-width: 100px; }
+
+    .trunk {
+        width: 18px;
+        height: 30px;
+        background: #6b3e1f;
+        margin: 0 auto;
+        border-radius: 3px;
+    }
+
+    .star {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 28px;
+        color: #ffd700;
+        text-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700;
+        animation: twinkle 1.5s infinite alternate;
+        z-index: 2;
+    }
+
+    @keyframes twinkle {
+        from { opacity: 0.6; transform: translateX(-50%) scale(0.9); }
+        to   { opacity: 1;   transform: translateX(-50%) scale(1.15); }
+    }
+
+    @keyframes sway {
+        0%, 100% { transform: rotate(-2deg); }
+        50%      { transform: rotate(2deg); }
+    }
+
+    .card {
+        max-width: 640px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 28px 24px;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 40px rgba(0, 194, 255, 0.15);
+    }
+
+    .title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #fff;
+        text-shadow: 0 0 20px #00c2ff, 0 0 40px #00c2ff;
+        margin-bottom: 18px;
+        opacity: 0;
+        animation: fadeUp 1.5s 0.2s forwards;
+    }
+
+    .greeting {
+        font-size: 1.15rem;
+        color: #eaf3ff;
+        line-height: 1.7;
+        opacity: 0;
+        animation: fadeUp 1.5s 0.8s forwards;
+        text-shadow: 0 0 8px rgba(0,194,255,0.35);
+    }
+
+    .thanks {
+        margin-top: 18px;
+        font-size: 1.08rem;
+        color: #ffe3ec;
+        line-height: 1.7;
+        opacity: 0;
+        animation: fadeUp 1.5s 1.5s forwards;
+        text-shadow: 0 0 8px rgba(255,45,85,0.45);
+    }
+
+    .sorry {
+        margin-top: 18px;
+        font-size: 1.05rem;
+        color: #f6e7b5;
+        line-height: 1.7;
+        opacity: 0;
+        animation: fadeUp 1.5s 2.2s forwards;
+        text-shadow: 0 0 8px rgba(255, 200, 80, 0.4);
+    }
+
+    .wish {
+        margin-top: 18px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #d8fbe6;
+        line-height: 1.7;
+        opacity: 0;
+        animation: fadeUp 1.5s 2.9s forwards;
+        text-shadow: 0 0 10px rgba(60, 220, 140, 0.5);
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(25px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+    <div class="tree">
+        <div class="star">★</div>
+        <div class="t1"></div>
+        <div class="t2"></div>
+        <div class="t3"></div>
+    </div>
+    <div class="trunk"></div>
+
+    <div class="card">
+        <div class="title">С Новым Годом, Букачка! 🎄</div>
+
+        <div class="greeting">
+            Пусть этот год будет добрым к тебе,
+            принесёт тепло, уют и много светлых моментов ✨
+        </div>
+
+        <div class="thanks">
+            Большое спасибо тебе за весь этот год —
+            за твоё терпение, заботу и поддержку 💛
+        </div>
+
+        <div class="sorry">
+            Прости, если я принёс тебе в этом году
+            хоть немного неприятностей 🙏
+        </div>
+
+        <div class="wish">
+            Желаю тебе самого наилучшего в 2027 году —
+            счастья, здоровья, любви и исполнения всех желаний! ❤️
+        </div>
+    </div>
+
+    <script>
+        const snowChars = ['❄', '❅', '❆', '•'];
+        setInterval(() => {
+            const s = document.createElement('div');
+            s.className = 'snowflake';
+            s.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.fontSize = (8 + Math.random() * 18) + 'px';
+            s.style.animationDuration = (5 + Math.random() * 6) + 's';
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 12000);
+        }, 200);
+    </script>
+</body>
+</html>
